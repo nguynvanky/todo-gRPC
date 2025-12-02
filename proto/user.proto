@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package user;
+
+message User {
+    string f_name = 1;
+    string l_name = 2;
+    string user_id = 3;
+}
+
+message UserRequest {
+    User user = 1;
+}
+
+message UserIdRequest {
+    string user_id = 1;
+}
+
+message UserResponse {
+    string full_name = 1;
+}
+
+service UserService {
+    rpc GetFullNameById (UserIdRequest) returns (UserResponse);
+}
